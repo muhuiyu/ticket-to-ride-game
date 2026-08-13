@@ -1,0 +1,19 @@
+{
+  "name": "ticket-to-ride",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"bun run --cwd packages/server dev\" \"bun run --cwd packages/client dev\"",
+    "build": "bun run --cwd packages/client build",
+    "start": "bun run --cwd packages/server start",
+    "dev:stop": "lsof -ti :3001,5173 | xargs kill 2>/dev/null; echo 'stopped server (3001) and client (5173)'",
+    "typecheck": "bun run --cwd packages/shared typecheck && bun run --cwd packages/server typecheck && bun run --cwd packages/client typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}
