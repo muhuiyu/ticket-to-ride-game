@@ -18,6 +18,7 @@ import {
 } from "@ttr/shared";
 import { getRoomForSocket } from "./roomHandlers.js";
 import { emitGameUpdate } from "./broadcast.js";
+import { touchRoom } from "../state/roomStore.js";
 
 interface SocketData {
   roomCode?: string;
@@ -41,6 +42,7 @@ export function registerGameHandlers(io: Server, socket: Socket): void {
 
     const map = getMapById(room.mapId);
     room.gameState = applyDrawCard(room.gameState, playerId, payload ?? {}, map);
+    touchRoom(room);
     ack?.({ ok: true });
     emitGameUpdate(io, room);
   });
@@ -55,6 +57,7 @@ export function registerGameHandlers(io: Server, socket: Socket): void {
     if (!check.ok) return ack?.(check);
 
     room.gameState = applyClaimRoute(room.gameState, playerId, payload, map);
+    touchRoom(room);
     ack?.({ ok: true });
     emitGameUpdate(io, room);
   });
@@ -68,6 +71,7 @@ export function registerGameHandlers(io: Server, socket: Socket): void {
     if (!check.ok) return ack?.(check);
 
     room.gameState = applyDrawTickets(room.gameState, playerId);
+    touchRoom(room);
     ack?.({ ok: true });
     emitGameUpdate(io, room);
   });
@@ -81,6 +85,7 @@ export function registerGameHandlers(io: Server, socket: Socket): void {
     if (!check.ok) return ack?.(check);
 
     room.gameState = applyCancelTicketDraw(room.gameState, playerId);
+    touchRoom(room);
     ack?.({ ok: true });
     emitGameUpdate(io, room);
   });
@@ -95,6 +100,7 @@ export function registerGameHandlers(io: Server, socket: Socket): void {
 
     const map = getMapById(room.mapId);
     room.gameState = applyChooseTickets(room.gameState, playerId, payload, map);
+    touchRoom(room);
     ack?.({ ok: true });
     emitGameUpdate(io, room);
   });

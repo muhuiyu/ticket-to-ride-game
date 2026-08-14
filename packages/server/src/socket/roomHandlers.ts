@@ -9,7 +9,7 @@ import {
   type JoinRoomPayload,
   type RejoinRoomPayload,
 } from "@ttr/shared";
-import { createRoom, deleteRoom, getRoom } from "../state/roomStore.js";
+import { createRoom, deleteRoom, getRoom, touchRoom } from "../state/roomStore.js";
 import type { RoomInternal, RoomPlayerInternal } from "../types.js";
 import { emitGameUpdate, emitRoomUpdate } from "./broadcast.js";
 
@@ -89,6 +89,7 @@ export function registerRoomHandlers(io: Server, socket: Socket): void {
     data(socket).roomCode = room.code;
     data(socket).playerId = playerId;
     socket.join(room.code);
+    touchRoom(room);
 
     ack?.({ ok: true, playerId, playerToken: token });
     emitRoomUpdate(io, room);
@@ -105,6 +106,7 @@ export function registerRoomHandlers(io: Server, socket: Socket): void {
     data(socket).roomCode = room.code;
     data(socket).playerId = player.id;
     socket.join(room.code);
+    touchRoom(room);
 
     ack?.({ ok: true });
     emitRoomUpdate(io, room);
@@ -129,6 +131,7 @@ export function registerRoomHandlers(io: Server, socket: Socket): void {
       room.players.map((p) => ({ id: p.id, name: p.name })),
     );
     room.status = room.gameState.status;
+    touchRoom(room);
 
     ack?.({ ok: true });
     emitRoomUpdate(io, room);

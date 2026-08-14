@@ -7,7 +7,7 @@ import { mapName } from "../i18n/helpers.js";
 
 export function HomePage() {
   const navigate = useNavigate();
-  const { identity, createRoom, joinRoom } = useGame();
+  const { identity, createRoom, joinRoom, lastError, clearError } = useGame();
   const { t, tError, language } = useLanguage();
 
   const [createName, setCreateName] = useState("");
@@ -47,6 +47,14 @@ export function HomePage() {
       <p className="subtitle">{t("appSubtitle")}</p>
 
       {error && <div className="error-banner">{error}</div>}
+      {!error && lastError && (
+        <div className="error-banner">
+          {tError(lastError)}
+          <button className="link-button" onClick={clearError}>
+            {t("game.dismiss")}
+          </button>
+        </div>
+      )}
 
       <div className="home-panels">
         <form className="panel" onSubmit={handleCreate}>

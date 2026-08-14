@@ -14,6 +14,7 @@ export function createRoom(mapId: string): RoomInternal {
     hostId: "",
     players: [],
     gameState: null,
+    lastActivityAt: Date.now(),
   };
   rooms.set(code, room);
   return room;
@@ -25,4 +26,12 @@ export function getRoom(code: string): RoomInternal | undefined {
 
 export function deleteRoom(code: string): void {
   rooms.delete(code.toUpperCase());
+}
+
+export function touchRoom(room: RoomInternal): void {
+  room.lastActivityAt = Date.now();
+}
+
+export function getAllRooms(): RoomInternal[] {
+  return [...rooms.values()];
 }

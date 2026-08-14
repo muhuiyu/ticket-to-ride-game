@@ -138,6 +138,7 @@ const en = {
   "error.INVALID_TICKET": "You can only keep tickets that were offered.",
   "error.NO_GAME": "No active game in this room.",
   "error.SERVER_ERROR": "Something went wrong.",
+  "error.ROOM_TIMEOUT": "This game session timed out due to inactivity.",
 };
 
 const ja: Record<TranslationKey, string> = {
@@ -275,6 +276,7 @@ const ja: Record<TranslationKey, string> = {
   "error.INVALID_TICKET": "提示された切符のみ選べます。",
   "error.NO_GAME": "この部屋に進行中のゲームはありません。",
   "error.SERVER_ERROR": "問題が発生しました。",
+  "error.ROOM_TIMEOUT": "非アクティブのため、このゲームセッションはタイムアウトしました。",
 };
 
 export const dictionaries: Record<Language, Record<TranslationKey, string>> = { en, ja };

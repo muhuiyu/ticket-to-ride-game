@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { Server } from "socket.io";
 import { createApp } from "./app.js";
 import { registerSocketHandlers } from "./socket/index.js";
+import { startInactivityReaper } from "./inactivityReaper.js";
 
 const PORT = Number(process.env.PORT ?? 3001);
 
@@ -15,6 +16,7 @@ const io = new Server(httpServer, {
 });
 
 registerSocketHandlers(io);
+startInactivityReaper(io);
 
 httpServer.listen(PORT, () => {
   console.log(`Ticket to Ride server listening on http://localhost:${PORT}`);

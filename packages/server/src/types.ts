@@ -15,4 +15,5 @@ export interface RoomInternal {
   hostId: string;
   players: RoomPlayerInternal[];
   gameState: GameState | null;
+  lastActivityAt: number;
 }

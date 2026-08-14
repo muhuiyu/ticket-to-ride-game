@@ -83,6 +83,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
     }
     function onError(err: ErrorPayload) {
       setLastError(err.code);
+      if (err.code === "ROOM_TIMEOUT") {
+        setIdentity(null);
+        setRoomView(null);
+        setGameView(null);
+      }
     }
 
     socket.on("connect", onConnect);
